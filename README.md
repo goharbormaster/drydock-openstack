@@ -1,5 +1,7 @@
 # OpenStack Drydock (Nova/KVM)
 
+<a href="#contributors"><img src="https://img.shields.io/badge/all_contributors-0-orange.svg?style=flat-square" alt="All Contributors"></a>
+
 Provisions Kubernetes nodes as OpenStack servers via hand-rolled REST calls to Keystone (auth), Nova (compute), Neutron (networking), Glance (images) and Cinder (data volumes) — no gophercloud dependency, pure Go like the other drydocks.
 
 The deploy form's **template** is a Glance image ID or name. CPU/RAM come from the deploy form (mapped to the smallest fitting flavor unless pinned); extra disks become Cinder volumes attached to the server.
@@ -65,3 +67,16 @@ Per-node fields: `network` (per-node network override) and `volume` (explicit Ci
 ## Build & install
 
 Built by `cmd/tools/buildplugins` into `plugins/drydocks/<os>/<arch>/openstack.hdp` (+ this README as `openstack.md`) like every plugin, or upload the binary in the Drydocks view / `harbormaster drydock install`.
+
+
+## Contributors
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
