@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   build:
-    name: "OpenStack drydock (vet, race tests, cross-builds)"
+    name: "OpenStack drydock (vet, race tests, cross-builds, actionlint)"
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -81,3 +81,7 @@ jobs:
           test -s /tmp/openstack.hdp
           test -s /tmp/openstack-linux-arm64.hdp
           test -s /tmp/openstack-windows-arm64.hdp
+      # Workflow changes can otherwise only be exercised by a real run.
+      - name: actionlint
+        working-directory: drydock
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
